@@ -1,161 +1,134 @@
 # MD Editor
 
-一个精美的 Markdown 编辑器，灵感来源于 Typora，采用 Electron + React + TypeScript 构建。
+MD Editor 是一款本地优先的 Markdown 桌面编辑器。左侧写源码，右侧可以直接改正文、勾选任务、调整表格。两边编辑同一份文件，已有的笔记文件夹和 Git 仓库都能直接打开。
 
-![Platform](https://img.shields.io/badge/platform-macOS-lightgrey)
-![License](https://img.shields.io/badge/license-MIT-blue)
+[下载已发布版本](https://github.com/zy-passanger/md/releases) · [快速上手](#快速上手) · [链接与知识库](#链接与知识库) · [快捷键](#快捷键) · [开发与构建](#开发与构建)
 
-## 功能特性
+> **版本说明**　本文介绍 **1.1.0**。GitHub 当前公开的源码和安装包为 **1.0.x**，部分功能与快捷键仅在 1.1.0 中提供。
 
-### 🎨 编辑模式
-- **编辑器模式** - 全屏显示Markdown源代码
-- **分屏模式** - 左右分栏，实时预览（默认）
-- **预览模式** - 全屏显示渲染效果
+![MD Editor 护眼纸主题，分屏显示 Markdown 源码、可勾选的任务、提示框与 Mermaid 流程图](./docs/images/workspace.png)
 
-### 📁 多文件支持
-- 支持同时打开多个Markdown文件
-- 文件标签栏，快速切换不同文件
-- 自动保存每个文件的编辑状态
+<details>
+<summary>查看深色主题</summary>
 
-### ✍️ 编辑体验
-- 类似 Typora 的实时预览写作体验
-- 首页内置完整功能案例，打开即可验证主要能力
-- 多标签文档切换，首次 `Cmd + N` 不再丢失当前内容
-- 查找替换、字号切换、浅色 / 深色 / Sepia 主题
-- Tab 键缩进支持
-- 未命名文档自动保存为本地草稿，重启后可恢复
-- 已存在文件支持自动保存回原路径，降低内容丢失风险
-- `/` 斜杠菜单快速插入代码块、JSON、表格、流程图模板
-- 内置流程图工作台，可本地编辑 Mermaid 流程图并导出 SVG
-- 内置表格工作台，可视化编辑表格并回写 Markdown
-- 预览区支持双击表格/流程图，直接进入对应编辑工作台
+![MD Editor 深色主题，侧栏按项目组织文档，预览中可直接修改内容](./docs/images/workspace-dark.png)
 
-### 🧩 Markdown 扩展
-- 标题、引用、列表、表格、删除线、代码块、自动链接
-- 任务列表，支持在预览区直接勾选并回写 Markdown
-- 脚注 `[^1]`
-- 目录语法 `[toc]`
-- YAML Front Matter
-- 高亮 `==text==`
-- 下标 `H~2~O` 与上标 `x^2^`
-- Emoji 短码 `:smile:`
-- 行内公式与块公式（KaTeX）
-- Mermaid 代码块图表渲染
-- Mermaid 流程图支持单独导出为 SVG
-- Markdown 表格支持可视化导入、编辑、覆盖更新
-- 原生 HTML、图片粘贴、图片拖拽插入
-
-### 🎯 macOS原生体验
-- 符合Apple Human Interface Guidelines
-- 支持系统暗黑模式自动切换
-- SF Pro字体
-- 原生窗口控件
-- 流畅的动画效果
-
-### 📤 导出功能
-- 导出为 HTML 文件
-- 导出为 PDF 文件
-- 导出为 Word 文件
-
-## 技术栈
-
-- **框架**: Electron 41
-- **前端**: React 19 + TypeScript
-- **构建工具**: Vite 8
-- **Markdown解析**: markdown-it + 扩展插件
-- **代码高亮**: Prism.js
-- **数学公式**: KaTeX
-- **图表**: Mermaid
+</details>
 
 ## 安装
 
-### 从DMG安装
-1. 下载 `release/MD Editor-1.0.0-arm64.dmg`
-2. 双击打开DMG文件
-3. 将MD Editor拖入Applications文件夹
+使用 Apple Silicon Mac 时，从 [Releases](https://github.com/zy-passanger/md/releases) 下载对应版本的 arm64 DMG，打开镜像后将 **MD Editor.app** 拖入「应用程序」。从源码运行请参阅[开发与构建](#开发与构建)。
 
-### 从ZIP安装
-1. 下载 `release/MD Editor-1.0.0-arm64-mac.zip`
-2. 解压缩
-3. 将 `MD Editor.app` 移动到Applications文件夹
+## 快速上手
 
-## 开发
+1. **打开笔记。** 在 macOS 上按 `⌘O` 打开文件，或按 `⇧⌘O` 挂载已有文件夹。初次使用可以从「新建 → Markdown 示例」打开一份可编辑的示例。
+2. **试试双向编辑。** 在源码空行输入 `/`，选择「待办列表」。在预览中勾选任务，源码里的 `- [ ]` 会同步变成 `- [x]`。点击顶部的待办进度可以跳到未完成项。
+3. **插入表格。** 从 Excel 或 Numbers 复制至少两行、两列的区域，粘贴到空行。按 `Tab` 切到下一格，在末格再按一次即可追加行。双击预览中的表格可以调整行列。
+4. **保存或分享。** 按 `⌘S` 保存为 Markdown 文件。需要分享排版后的内容时，从「导出」选择 PDF、HTML、PNG 长图、Word 兼容的 `.doc`，或直接复制为富文本。
 
-### 环境要求
-- Node.js 18+
-- npm 或 pnpm
+## 写作与排版
 
-### 安装依赖
-```bash
-cd md-editor
-npm install
+| 场景 | 用法 |
+| --- | --- |
+| 写长文 | 在纯编辑、分屏预览和纯预览之间切换。打开大纲跳转章节，使用 `[toc]` 在文中生成目录。 |
+| 复用文档结构 | 从技术方案、工作周报、会议纪要或排障与巡检记录开始，也可以把当前文档存为自定义模板。 |
+| 整理网页资料 | 粘贴富文本时保留标题、列表、链接和代码。选中文字再粘贴网址可直接生成链接，用 `⇧⌘V` 粘贴纯文本。 |
+| 编辑代码 | 在预览代码块中切换语言、格式化、显示行号、折叠、换行或复制。支持 JSON、SQL 等语言的格式化。 |
+| 编写公式和图表 | 用 KaTeX 排版公式，用 Mermaid 绘制图表。可在预览中编辑、放大图表，或将流程图单独导出为 SVG。 |
+| 标注文档 | 在属性栏维护 YAML 文本字段和标签。正文支持脚注、高亮、上下标、Emoji 短码和提示框。 |
+| 开会与演示 | 拖出标签建立独立窗口，或将参考资料放在置顶小窗中。用单独一行 `---` 分隔幻灯片，按 `⌥⌘P` 开始演示。 |
+
+「外观」提供跟随系统、浅色、深色和护眼纸。导出时可独立选择苹果极简、技术极客、公众号暖色三种排版。
+
+## 链接与知识库
+
+在源码中输入 `[[` 选择笔记，再输入 `#` 补全目标章节。同名文档可以加上目录，竖线后面是正文中显示的文字。
+
+```md
+[[#交付清单]]
+[[使用手册]]
+[[产品文档/使用手册#安装|查看安装步骤]]
 ```
 
-### 开发模式
-```bash
-npm run electron:dev
-```
+- **发布前检查引用。** 选择「工具 → 检查文档链接」，检查本地文件、图片和章节标题。点击问题可跳到对应行。检查会跳过外部网址。
+- **跨文档查找。** 全局搜索可查找已打开的文档和挂载目录中的文件。到「知识库 → 索引目录」添加其他资料目录，在「检索与 MCP」重建索引、按标签筛选。打开「关系图谱」查看笔记之间的引用。
+- **按需启用向量检索。** 默认使用本地 SQLite 全文索引。可选本机 Ollama 或 OpenAI 兼容接口。启用后，生成向量所需的文档片段和查询会发送到配置的服务。
 
-### 构建
-```bash
-# 构建前端
-npm run build
+<details>
+<summary>通过 MCP 连接本地知识库</summary>
 
-# 打包macOS应用
-npm run electron:build:mac
-```
+在「知识库 → 检索与 MCP」选择「复制配置」，或向列出的客户端写入配置。服务通过 `node` 和标准输入输出运行，客户端环境需要能找到支持 SQLite FTS5 的 Node.js。
 
-## 项目结构
+默认允许搜索、读取、列出文档与标签、查看反向链接及索引状态。打开「允许 AI 写入笔记」后，才可通过客户端创建笔记、追加内容或更新章节。追加和更新前会保留原文快照。
 
-```
-md-editor/
-├── TYPORA_PARITY_PLAN.md  # Typora 功能对齐计划与进度
-├── src/                    # React前端源代码
-│   ├── App.tsx            # 主应用组件
-│   ├── main.tsx           # React入口
-│   ├── styles/            # 样式文件
-│   └── types/             # 本地类型声明
-├── electron/              # Electron主进程
-│   ├── main.js            # 主进程入口
-│   └── preload.js         # 预加载脚本
-├── package.json           # 项目配置
-├── tsconfig.json          # TypeScript配置
-└── vite.config.ts         # Vite配置
-```
+</details>
+
+## 文件、图片与版本
+
+- **文档**　默认文档库为 `~/Documents/MD Editor/`，可以在「偏好设置」中修改。未命名文档以本地草稿保留。已保存的文件支持自动写回，保存间隔可选 0.8、1.2 或 3 秒。
+- **图片**　粘贴图片默认写入同名附件目录。例如 `使用手册.md` 的图片位于 `使用手册.assets/`。也可选择共享的 `assets/` 或自定义目录。传给他人时，请一并发送文档引用的附件。
+- **冲突与恢复**　检测到磁盘内容被其他程序改动时，编辑器会暂停覆盖并提示处理。可在侧栏查看历史快照、对比版本或恢复原文。
+- **Git**　打开 Git 仓库中的文件后，点击状态栏的分支查看改动和提交历史。可以暂存并提交当前文件，配置好远端后也可推送或快进拉取。
+
+macOS 的会话、偏好设置、历史快照、个人模板和知识库索引保存在 `~/Library/Application Support/md-editor/`。移动笔记库时，应以实际 Markdown 文件及附件目录为准。
 
 ## 快捷键
 
-| 快捷键 | 功能 |
-|--------|------|
-| `Cmd + N` | 新建文件 |
-| `Cmd + O` | 打开文件 |
-| `Cmd + S` | 保存文件 |
-| `Cmd + Shift + S` | 另存为 |
-| `Cmd + P` | 导出PDF |
-| `Tab` | 缩进 |
+以下为 macOS 默认键位。按 `⌘/` 打开快捷键速查表。
 
-## 当前状态
+| 操作 | 快捷键 |
+| --- | --- |
+| 新建文档 / 新建窗口 | `⌘N` / `⇧⌘N` |
+| 打开文件 / 挂载文件夹 | `⌘O` / `⇧⌘O` |
+| 保存 / 另存为 | `⌘S` / `⇧⌘S` |
+| 关闭标签 / 重新打开刚关闭的标签 | `⌘W` / `⇧⌘T` |
+| 下一个 / 上一个标签 | `⌃Tab` / `⌃⇧Tab` |
+| 切换文件 / 命令面板 | `⌘P` / `⇧⌘P` |
+| 查找与替换 / 全局搜索 | `⌘F` / `⇧⌘F` |
+| 下一处 / 上一处匹配 | `⌘G` / `⇧⌘G` |
+| 跳到行或行列 | `⌃G`，输入 `42` 或 `42:8` |
+| 插入或编辑链接 / 打开链接 | `⌥⌘K` / `⌘` + 点击 |
+| 插入代码块 / 切换任务状态 | `⇧⌘K` / `⌘L` |
+| 专注写作 / 幻灯片演示 | `⇧⌘Enter` / `⌥⌘P` |
+| 导出 PDF / 偏好设置 | `⇧⌘E` / `⌘,` |
 
-- 已完成一轮 Typora 常用 Markdown 能力补齐，详细清单见 [TYPORA_PARITY_PLAN.md](./TYPORA_PARITY_PLAN.md)
-- 仍待继续实现的高级能力包括：表格编辑工具栏、Typora 式行内元素展开编辑、偏好设置面板等
+## 开发与构建
 
-## 系统要求
+1.1.0 使用 Electron、React、TypeScript 和 CodeMirror 6 构建桌面编辑器，使用 markdown-it 解析文档、Prism.js 高亮代码。
 
-- macOS 10.15 或更高版本
-- Apple Silicon (M1/M2) 或 Intel处理器
+推荐 **Node.js 24** 和 npm。公开版与 1.1.0 均已在 Node.js 24.24.0 下通过测试和前端构建。1.1.0 的知识库测试及独立 MCP 服务需要 `node:sqlite` 支持 FTS5 和 trigram 分词。
+
+```sh
+git clone https://github.com/zy-passanger/md.git
+cd md
+npm ci
+npm run electron:dev
+```
+
+在仓库根目录另开终端执行测试或打包。桌面安装包输出到 `release/`。
+
+| 命令 | 用途 |
+| --- | --- |
+| `npm run test:smoke` | 运行 Vitest 测试 |
+| `npm run build` | 检查 TypeScript 类型并构建前端到 `dist/` |
+| `npm run electron:build:mac` | 在 macOS 上生成 DMG |
+| `npm run electron:build:win` | 构建 Windows x64 安装版和便携版 |
+
+<details>
+<summary>1.1.0 源码额外提供的测试和安装命令</summary>
+
+```sh
+npm run build
+npm run test:desktop
+npm run bench
+```
+
+桌面回归用 Playwright 启动 Electron，使用临时笔记和独立配置。可通过 `npm run test:desktop -- --recovery` 单独检查快速退出和草稿恢复。
+
+在 macOS 上执行 `npm run electron:reinstall:mac` 会构建、校验并测试候选应用。通过后会正常退出运行中的 MD Editor，替换 `/Applications/MD Editor.app` 并重新启动。本机构建使用 ad hoc 签名。
+
+</details>
 
 ## 许可证
 
-MIT License
-
-## 贡献
-
-欢迎提交Issue和Pull Request！
-
-## 作者
-
-MD Editor Team
-
----
-
-**享受Markdown写作！** ✨
+本项目采用 MIT 许可证。
