@@ -1,6 +1,6 @@
 # Typora Feature Parity Plan
 
-Last updated: 2026-03-23
+Updated for MD Editor 1.1.0 on 2026-12-30
 
 ## Priority 0: Markdown syntax compatibility
 
@@ -23,10 +23,12 @@ Last updated: 2026-03-23
 
 ## Priority 2: Typora-like enhancement gaps
 
-- [ ] Table editing toolbar and row/column actions
-- [ ] Inline element source/edit expansion workflow
-- [ ] Slash/insert style helpers for tables, formulas, diagrams
-- [ ] Preferences panel for optional markdown extensions
+- [x] Table editing toolbar, row/column actions, spreadsheet paste and keyboard navigation
+- [x] Inline editors for links, formulas and diagrams in the live preview
+- [ ] Expand raw Markdown in place for every inline formatting type
+- [x] Slash menus in source and preview for tables, formulas and diagrams
+- [x] Preferences panel for workspace, autosave, line numbers, images, mini window and storage
+- [ ] Per-extension Markdown syntax switches
 
 ## Overall test status
 
@@ -40,5 +42,6 @@ Last updated: 2026-03-23
 - [x] First `Cmd+N` no longer loses the current document content
 - [x] Priority 0 syntax compatibility pass completed
 - [x] Priority 1 editing workflow pass completed
-- [ ] Priority 2 advanced editor enhancements pending
+- [x] Local link checking, heading completion, quoted table cells and large version diffs
+- [x] Desktop regression coverage for direct editing, exports and isolated workspace recovery
 - [x] End-to-end build and packaged app smoke test completed

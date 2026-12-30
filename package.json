@@ -1,7 +1,7 @@
 {
   "name": "md-editor",
-  "version": "1.0.0",
-  "description": "A beautiful Markdown editor inspired by Typora",
+  "version": "1.1.0",
+  "description": "Local-first Markdown editor for writing, previewing and organizing notes",
   "main": "electron/main.js",
   "author": "",
   "license": "MIT",
@@ -11,28 +11,62 @@
     "preview": "vite preview",
     "test:smoke": "vitest run",
     "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:3000 && electron . --dev\"",
-    "electron:build": "vite build && electron-builder",
-    "electron:build:mac": "vite build && electron-builder --mac",
-    "electron:build:win": "vite build && electron-builder --win"
+    "electron:build": "node scripts/build-desktop.cjs",
+    "electron:build:mac": "zsh scripts/build-mac-release.sh",
+    "electron:build:win": "npm run build && electron-builder --win --publish never",
+    "electron:reinstall:mac": "zsh scripts/build-and-reinstall-mac.sh",
+    "release:push": "zsh scripts/release-and-push.sh",
+    "test:desktop": "node scripts/desktop-qa.cjs",
+    "bench": "node scripts/desktop-qa.cjs --bench",
+    "test": "npm run test:smoke"
   },
   "build": {
     "appId": "com.mdeditor.app",
     "productName": "MD Editor",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
     "directories": {
       "output": "release"
     },
+    "asar": true,
+    "compression": "maximum",
+    "electronLanguages": [
+      "en",
+      "zh_CN"
+    ],
     "files": [
       "dist/**/*",
-      "electron/**/*"
+      {
+        "from": ".cache/desktop/electron",
+        "to": "electron",
+        "filter": [
+          "main.js",
+          "preload.js",
+          "export.js"
+        ]
+      },
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": ".cache/desktop/mcp",
+        "to": "mcp",
+        "filter": [
+          "kb.js",
+          "documents.js",
+          "wiki.mjs",
+          "server.js"
+        ]
+      }
     ],
     "mac": {
       "category": "public.app-category.productivity",
+      "icon": ".cache/desktop/icon.icns",
       "target": [
-        "dmg",
-        "zip"
+        "dmg"
       ]
     },
     "win": {
+      "icon": "build/icon.png",
       "signAndEditExecutable": false,
       "target": [
         {
@@ -54,7 +88,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "MD Editor"
+      "shortcutName": "MD Editor",
+      "artifactName": "${productName}-${version}-${arch}-setup.${ext}"
     },
     "fileAssociations": [
       {
@@ -80,10 +115,18 @@
           "type": "link",
           "path": "/Applications"
         }
-      ]
+      ],
+      "icon": ".cache/desktop/volume.icns",
+      "writeUpdateInfo": false,
+      "format": "UDRO"
+    },
+    "beforePack": "scripts/prepare-desktop.cjs",
+    "portable": {
+      "artifactName": "${productName}-${version}-${arch}-portable.${ext}"
     }
   },
   "devDependencies": {
+    "@gfx/zopfli": "1.0.15",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -98,12 +141,22 @@
     "electron": "^41.0.3",
     "electron-builder": "^26.8.1",
     "jsdom": "^29.0.1",
+    "playwright-core": "1.66.0",
+    "rolldown": "1.0.0-rc.10",
     "typescript": "^5.9.3",
     "vite": "^8.0.1",
     "vitest": "^4.1.1",
     "wait-on": "^9.0.4"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.8.1",
+    "@codemirror/lang-markdown": "^6.3.2",
+    "@codemirror/lang-yaml": "6.1.4",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.5",
+    "@lezer/highlight": "^1.2.1",
+    "dompurify": "^3.2.7",
     "js-yaml": "^4.1.1",
     "katex": "^0.16.39",
     "markdown-it": "^14.1.1",
@@ -112,8 +165,6 @@
     "markdown-it-mark": "^4.0.0",
     "markdown-it-sub": "^2.0.0",
     "markdown-it-sup": "^2.0.0",
-    "markdown-it-task-lists": "^2.1.1",
-    "marked": "^17.0.4",
     "mermaid": "^11.13.0",
     "prismjs": "^1.30.0",
     "react": "^19.2.4",

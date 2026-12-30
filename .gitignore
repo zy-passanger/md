@@ -33,3 +33,9 @@ coverage/
 # Temporary folders
 tmp/
 temp/
+.cache/
+test-results/
+
+# Local packaging caches
+electron-v*-win32-x64.zip
+winCodeSign-*.7z

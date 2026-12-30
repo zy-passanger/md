@@ -2,9 +2,9 @@
 
 MD Editor 是一款本地优先的 Markdown 桌面编辑器。左侧写源码，右侧可以直接改正文、勾选任务、调整表格。两边编辑同一份文件，已有的笔记文件夹和 Git 仓库都能直接打开。
 
-[下载已发布版本](https://github.com/zy-passanger/md/releases) · [快速上手](#快速上手) · [链接与知识库](#链接与知识库) · [快捷键](#快捷键) · [开发与构建](#开发与构建)
+[安装](#安装) · [快速上手](#快速上手) · [链接与知识库](#链接与知识库) · [快捷键](#快捷键) · [开发与构建](#开发与构建)
 
-> **版本说明**　本文介绍 **1.1.0**。GitHub 当前公开的源码和安装包为 **1.0.x**，部分功能与快捷键仅在 1.1.0 中提供。
+> **当前源码版本为 1.1.0**。`main` 分支包含本页介绍的全部功能。[Releases](https://github.com/zy-passanger/md/releases) 中的 1.0.x 安装包仅包含早期功能。
 
 ![MD Editor 护眼纸主题，分屏显示 Markdown 源码、可勾选的任务、提示框与 Mermaid 流程图](./docs/images/workspace.png)
 
@@ -17,7 +17,16 @@ MD Editor 是一款本地优先的 Markdown 桌面编辑器。左侧写源码，
 
 ## 安装
 
-使用 Apple Silicon Mac 时，从 [Releases](https://github.com/zy-passanger/md/releases) 下载对应版本的 arm64 DMG，打开镜像后将 **MD Editor.app** 拖入「应用程序」。从源码运行请参阅[开发与构建](#开发与构建)。
+在 Apple Silicon Mac 上安装 **1.1.0**，请先准备 Git、Node.js 24 和 npm，然后在终端运行以下命令。
+
+```sh
+git clone https://github.com/zy-passanger/md.git
+cd md
+npm ci
+npm run electron:build:mac
+```
+
+打开生成的 `release/MD Editor-1.1.0-arm64.dmg`，将 **MD Editor.app** 拖入「应用程序」。本机构建使用 ad hoc 签名。只想从源码启动时，最后一步改为 `npm run electron:dev`。
 
 ## 快速上手
 
@@ -94,40 +103,30 @@ macOS 的会话、偏好设置、历史快照、个人模板和知识库索引�
 
 ## 开发与构建
 
-1.1.0 使用 Electron、React、TypeScript 和 CodeMirror 6 构建桌面编辑器，使用 markdown-it 解析文档、Prism.js 高亮代码。
+MD Editor 使用 Electron、React、TypeScript 和 CodeMirror 6 构建桌面编辑器，使用 markdown-it 解析文档、Prism.js 高亮代码。
 
-推荐 **Node.js 24** 和 npm。公开版与 1.1.0 均已在 Node.js 24.24.0 下通过测试和前端构建。1.1.0 的知识库测试及独立 MCP 服务需要 `node:sqlite` 支持 FTS5 和 trigram 分词。
-
-```sh
-git clone https://github.com/zy-passanger/md.git
-cd md
-npm ci
-npm run electron:dev
-```
-
-在仓库根目录另开终端执行测试或打包。桌面安装包输出到 `release/`。
+推荐 **Node.js 24** 和 npm。知识库测试及独立 MCP 服务需要 `node:sqlite` 支持 FTS5 和 trigram 分词。按[安装](#安装)中的前三条命令获取源码并安装依赖后，在仓库根目录运行下列命令。
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm run test:smoke` | 运行 Vitest 测试 |
+| `npm run electron:dev` | 启动 Vite 和 Electron 开发窗口 |
+| `npm test` | 运行 Vitest 测试，与 `npm run test:smoke` 等效 |
 | `npm run build` | 检查 TypeScript 类型并构建前端到 `dist/` |
-| `npm run electron:build:mac` | 在 macOS 上生成 DMG |
+| `npm run test:desktop` | 用 Playwright 启动 Electron，回归测试编辑、导出和会话恢复 |
+| `npm run bench` | 运行桌面性能基准测试 |
+| `npm run electron:build:mac` | 在 macOS 上构建并校验 DMG |
 | `npm run electron:build:win` | 构建 Windows x64 安装版和便携版 |
+| `npm run electron:reinstall:mac` | 构建并测试 macOS 应用，通过后替换 `/Applications/MD Editor.app` 并重新启动 |
 
-<details>
-<summary>1.1.0 源码额外提供的测试和安装命令</summary>
+桌面测试和性能测试使用临时笔记及独立配置，运行前需要先构建前端。完整的回归测试顺序如下。
 
 ```sh
+npm test
 npm run build
 npm run test:desktop
-npm run bench
 ```
 
-桌面回归用 Playwright 启动 Electron，使用临时笔记和独立配置。可通过 `npm run test:desktop -- --recovery` 单独检查快速退出和草稿恢复。
-
-在 macOS 上执行 `npm run electron:reinstall:mac` 会构建、校验并测试候选应用。通过后会正常退出运行中的 MD Editor，替换 `/Applications/MD Editor.app` 并重新启动。本机构建使用 ad hoc 签名。
-
-</details>
+只检查快速退出和草稿恢复时，最后一步改为 `npm run test:desktop -- --recovery`。各平台的安装包均输出到 `release/`。
 
 ## 许可证
 

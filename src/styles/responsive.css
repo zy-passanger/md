@@ -1,0 +1,122 @@
+/* The docked side panels become transient drawers when the document would be too narrow. */
+.workspace-layout { position: relative; isolation: isolate; }
+.panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  border: 0;
+}
+.drawer-sidebar > .sidebar,
+.drawer-outline > .outline-panel {
+  position: absolute;
+  inset-block: 0;
+  z-index: 41;
+  box-shadow: var(--shadow-sm);
+  max-width: 85vw;
+}
+.drawer-sidebar > .sidebar { left: 0; }
+.drawer-sidebar > .sidebar-resizer { display: none; }
+.drawer-outline > .outline-panel { right: 0; }
+.editor-layout { grid-template-rows: minmax(0, 1fr); }
+.editor-pane[hidden] { display: none; }
+.editor-pane, .preview-pane { container-type: inline-size; }
+.frontmatter-bar { max-height: min(30vh, 210px); overflow-y: auto; }
+.frontmatter-body, .frontmatter-row, .frontmatter-fields { min-width: 0; }
+.frontmatter-header, .frontmatter-toggle { flex-wrap: wrap; }
+.frontmatter-toggle { min-width: 0; }
+.fm-field-chip { max-width: 100%; }
+.fm-field-k, .fm-field-v { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.front-matter-row { overflow-wrap: anywhere; }
+.preview-code-header, .preview-code-header .code-block-actions, .mermaid-block-toolbar,
+.mermaid-block-actions { flex-wrap: wrap; }
+.preview-code-header .code-block-actions { max-width: 100%; }
+.toolbar-dropdown-menu { max-height: calc(100dvh - 98px); overflow-y: auto; }
+.file-tabs { scrollbar-width: none; }
+.file-tabs::-webkit-scrollbar { display: none; }
+.file-tab { max-height: 100%; }
+.tab-scroll-btn { font-size: 19px; }
+.status-left { flex: 1; overflow: hidden; }
+.status-right, .status-left { white-space: nowrap; }
+.status-right { flex-shrink: 0; }
+.status-git-btn, .autosave-label { overflow: hidden; text-overflow: ellipsis; }
+.status-git-btn { max-width: 220px; }
+.status-left .file-path { flex: 0 1 auto; min-width: 0; }
+.autosave-label { flex-shrink: 0; max-width: 80%; }
+.app .find-row input { min-width: 64px; }
+.app .find-row button { white-space: nowrap; }
+.find-row button:disabled { opacity: .5; cursor: default; }
+@container (max-width: 560px) {
+  .preview-inner { padding: 32px clamp(16px, 5cqw, 28px) 64px; }
+  .cm-editor-wrapper .cm-editor .cm-scroller { padding: 24px clamp(10px, 3cqw, 20px) 64px; }
+  .markdown-body h1 { font-size: 1.65em; }
+  .markdown-body h2 { font-size: 1.36em; }
+  .preview-code-header { gap: 4px; padding: 5px 6px; }
+  .code-lang-select { min-width: 56px; max-width: 88px; padding: 0 2px; }
+  .preview-code-header .code-copy-btn { padding: 0 5px; }
+}
+@container (max-width: 380px) {
+  .front-matter-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .front-matter-row .front-matter-key { flex: 0 1 auto; }
+  .front-matter-row .front-matter-value { min-width: 0; }
+  .markdown-body { font-size: 14px; }
+  .preview-code-header .code-block-actions { gap: 2px; }
+  .preview-code-header .code-copy-btn { padding: 0 4px; }
+  .markdown-body pre.preview-code-card .preview-code-body code { padding: 10px 12px; }
+}
+@media (max-width: 930px) {
+  .toolbar { padding-inline: 8px; gap: 4px; }
+  .toolbar .toolbar-btn { padding-inline: 6px; }
+  .toolbar-left, .toolbar-right { gap: 2px; }
+  .toolbar .toolbar-divider { margin-inline: 2px; }
+  .find-row { gap: 5px; }
+  .status-bar { gap: 6px; padding-inline: 10px; }
+  .status-left, .status-right { gap: 5px; }
+}
+@media (max-width: 760px) {
+  .toolbar { flex-wrap: wrap; height: auto; min-height: 40px; padding-block: 4px; }
+  .toolbar .toolbar-dropdown-menu { position: fixed; top: 110px; max-height: calc(100dvh - 124px); }
+  .toolbar-left .toolbar-dropdown-menu { left: 10px; }
+  .toolbar-right .toolbar-dropdown-menu { right: 10px; }
+  .find-row { display: grid; grid-template-columns: minmax(80px, 1fr) repeat(6, auto); }
+  .find-row [data-testid="replace-input"] { grid-column: 1 / 4; }
+  .find-row [data-testid="replace-all"] { grid-column: span 2; }
+  .find-row .ghost-close-btn { grid-area: 1 / 7; }
+  .status-left .file-path, .status-left .status-sep { display: none; }
+}
+@media (max-width: 560px) {
+  .editor-layout.split { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .editor-layout.split .split-resizer { display: none; }
+  .editor-layout.split .preview-pane { border-top: 1px solid var(--border-strong); }
+  .pip-nav .pip-file-select { min-width: 0; }
+  .status-bar { overflow: hidden; }
+  .status-right { max-width: 64%; overflow: hidden; }
+  .toolbar-left, .toolbar-right { flex-wrap: wrap; }
+}
+@media (max-width: 419px) {
+  .pip-header { height: auto; min-height: 38px; padding: 6px 8px; flex-wrap: wrap; justify-content: center; }
+  .pip-header .pip-nav { margin-left: 72px; flex: 1 1 calc(100% - 72px); }
+  .pip-header .pip-controls { width: 100%; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+}
+
+.frontmatter-tags { min-width: 0; }
+.fm-tag-chip { max-width: 100%; overflow-wrap: anywhere; }
+.fm-tag-remove, .fm-field-k { flex-shrink: 0; }
+.fm-field-chip button.fm-field-v {
+  font: inherit;
+  color: inherit;
+  font-weight: 500;
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  cursor: text;
+  text-align: left;
+}
+.fm-field-chip button.fm-field-v:hover { color: var(--accent); }
+.fm-prop-input { min-width: 90px; max-width: 100%; }
+.fm-prop-input[readonly] { color: var(--text-secondary); background: var(--bg-sidebar); }
+.fm-field-error { color: var(--danger); font-size: 12px; }
+.task-progress-pill:disabled { cursor: default; }
